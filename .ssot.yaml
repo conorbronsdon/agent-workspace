@@ -1,0 +1,11 @@
+# Exact copy from conorbronsdon/agent-skill-builder @ bebc16c466c7a0f4b9f806a78e27a254561e1796
+repos:
+  agent-skill-builder:
+    path: ../agent-skill-builder
+vendored:
+  - name: workspace-validator
+    file: scripts/validate_skill.py
+    sha256: 7a7e98ec95168a210642ab8605811405c5eccd16dc8bb7ab54ce59532e3ee7d5
+    upstream:
+      repo: agent-skill-builder
+      file: scripts/validate_skill.py

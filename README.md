@@ -100,8 +100,23 @@ body length. CI (`.github/workflows/test.yml`) runs it against `skills/*` on eve
 PR. Run it yourself:
 
 ```bash
-python3 scripts/validate_skill.py skills/*
+python3 scripts/validate_skill.py --strict skills/*
 ```
+
+CI treats warnings as failures for the six workspace skills. Add `--json` for
+structured diagnostics. The runtime default is `claude-code`.
+
+The local tests verify the normalized SHA-256 in [the manifest](.ssot.yaml)
+offline. With `agent-skill-builder` and `context-drift` checked out alongside
+this repository, compare the actual upstream file before updating the copy.
+
+```bash
+python3 ../context-drift/ssot_check.py vendor --diff
+```
+
+Review any differences in the builder first. Copy its script unchanged, update
+the source commit comment and digest using `vendor --print-sha`, then rerun
+`vendor`, strict validation and `python3 -m unittest discover -s tests`.
 
 ## Relationship to claude-code-skills
 

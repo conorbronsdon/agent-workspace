@@ -85,7 +85,8 @@ def validate(skill_dir):
     if not desc:
         warnings.append("no `description` — the model can't decide when to use this skill")
     else:
-        combined = len(desc) + len(fm.get("when_to_use", ""))
+        when = fm.get("when_to_use", "")
+        combined = len(desc) + len(when) + int(bool(when))
         if combined > DESC_LISTING_CAP:
             errors.append(
                 f"description+when_to_use is {combined} chars — the listing truncates at {DESC_LISTING_CAP}"

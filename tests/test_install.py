@@ -28,6 +28,8 @@ class InstallTest(unittest.TestCase):
             self.assertEqual(path.read_bytes(), (installed / 'SKILL.md').read_bytes())
             self.assertEqual((installed / 'docs/state-model.md').read_bytes(),
                              (ROOT / 'docs/state-model.md').read_bytes())
+        self.assertEqual((self.dest / 'reconcile/scripts/overlap.py').read_bytes(),
+                         (ROOT / 'skills/reconcile/scripts/overlap.py').read_bytes())
         self.assertFalse((self.project / 'state').exists())
 
     def test_selective_dry_run(self):

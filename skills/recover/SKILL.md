@@ -34,20 +34,28 @@ Don't assume `main`. Resolve it once and use it everywhere below:
 
 ```bash
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "not a git repository — nothing to recover"; exit 0; }
-DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
-DEFAULT=${DEFAULT:-$(git remote show origin 2>/dev/null | sed -n 's/.*HEAD branch: //p')}
-DEFAULT=${DEFAULT:-main}   # no remote at all — fall back and note it in the report
+DEFAULT=$(git symbolic-ref -q refs/remotes/origin/HEAD) || DEFAULT=
+if [ -n "$DEFAULT" ]; then
+  BASE=$(git rev-parse --verify "$DEFAULT^{commit}") || BASE=
+else
+  BASE=
+fi
 ```
 
-Verify the default ref resolves to a commit. Compare local and remote-tracking tips if both exist. If the base is missing, uncertain or behind a conflicting tip, report the ambiguity and skip cleanup until resolved. Never treat a failed comparison as an empty result.
+Use the full cached ref and commit. If absent or stale, report the gap. Use a verified
+project default supplied by the user or documented in the project when available.
+Without a verified base, skip base-dependent decisions. Never guess `main`, query the
+network automatically or treat a failed Git command as evidence of a clean workspace.
+
+Verify the default ref resolves to a commit. Compare local and remote-tracking tips if both exist. Set BASE to the verified full commit before using it below. If the base is missing, uncertain or behind a conflicting tip, report the ambiguity and skip cleanup until resolved. Never treat a failed comparison as an empty result.
 
 ### 1. List all worktrees
 
 ```bash
-git worktree list --porcelain
+git worktree list --porcelain -z
 ```
 
-Identify:
+Parse NUL-delimited fields and records, preserving whitespace. Identify:
 - **Recently touched worktrees:** files or `.git` metadata modified in the last hours —
   treat as *possibly live*. `git worktree list` cannot tell whether a session is actually
   running; without a lock/heartbeat file or process evidence, classify as **unknown
@@ -63,14 +71,14 @@ Set `worktree` to the exact path from the listing. Exclude the main checkout, cu
 For each candidate-orphaned worktree:
 
 ```bash
-git -C "$worktree" status --short --untracked-files=all --ignored=matching
+git --no-optional-locks -C "$worktree" status --porcelain -z --untracked-files=all --ignored=matching
 git -C "$worktree" branch --show-current
 git -C "$worktree" rev-parse HEAD
-git -C "$worktree" log --oneline "$DEFAULT"..HEAD
+if [ -n "$BASE" ]; then git -C "$worktree" log --oneline "$BASE"..HEAD; fi
 ```
 
-Classify each as:
-- **CLEAN:** no unmerged commits, no uncommitted changes — safe to remove
+If the base is unknown or any inspection fails, report UNKNOWN and hold. Otherwise classify each as:
+- **CLEAN:** no unmerged commits, no local data including ignored files — still check activity and approval
 - **HAS COMMITS:** unmerged commits exist — needs a merge decision
 - **HAS CHANGES:** uncommitted work — needs a save decision
 - **BOTH:** unmerged commits AND uncommitted changes — needs careful handling
@@ -78,20 +86,19 @@ Classify each as:
 ### 3. List stale branches
 
 ```bash
-git branch --no-merged "$DEFAULT"
-git remote prune origin --dry-run
+if [ -n "$BASE" ]; then git branch --no-merged "$BASE"; fi
 git for-each-ref --sort=-committerdate --format='%(refname:short) %(committerdate:relative) %(subject)' refs/heads/
 ```
 
 Classify:
-- **MERGED:** already in the default branch — safe to delete
+- **MERGED:** reachable from the verified base — check checkout and activity before proposing deletion
 - **STALE:** last commit >7 days ago, not merged — flag for review
 - **ACTIVE:** recent commits — leave alone
 
 ### 4. Check for prunable git state
 
 ```bash
-git worktree prune --dry-run
+git worktree prune --dry-run --verbose
 ```
 
 ### 5. Report
@@ -106,7 +113,7 @@ WORKTREES:
 - Stale entries: [N]
 
 BRANCHES:
-- Merged (safe to delete): [list]
+- Merged (review required): [list]
 - Stale (>7 days, not merged): [list]
 - Active: [list]
 
@@ -125,7 +132,7 @@ OVERALL: [CLEAN / N items need attention]
 - Delete merged branches: `git branch -d <branch>`
 - Delete stale branches (confirmed discard): `git branch -D <branch>`
 - Prune stale entries: `git worktree prune`
-- Prune remote refs: `git remote prune origin`
+- Prune remote refs only when explicitly requested. First review `git remote prune origin --dry-run` and obtain approval for the exact list before `git remote prune origin`.
 
 ## Design Principles
 
@@ -134,4 +141,4 @@ OVERALL: [CLEAN / N items need attention]
 - **Honest about liveness.** A worktree with recent activity is **unknown**, not orphaned —
   never remove one without a positive orphan signal and user approval.
 - **Specific.** Show exact commit hashes, file lists, branch names.
-- **Fast.** Git commands only. Under 15 seconds for the scan.
+- **Report gaps.** An incomplete scan is never a clean bill of health.

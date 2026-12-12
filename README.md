@@ -75,6 +75,21 @@ See [`workspace.example.yaml`](workspace.example.yaml) for a copy-paste starting
 `Last Updated` chain protocol, the decision-log schema, default-branch detection, and how
 each skill behaves outside a git repository.
 
+## Reviewing parallel work
+
+For the committed part of a reconciliation, run the helper from the repository
+being reviewed. Replace the example refs with two recorded tips.
+
+```bash
+python3 .claude/skills/reconcile/scripts/overlap.py refs/heads/topic-a refs/heads/topic-b
+```
+
+The JSON includes both commit IDs, their merge base and the shared paths. It
+distinguishes identical edits, overlapping or disjoint ranges, structural changes
+and unresolved cases. Exit 0 means the comparison ran. Check individual results,
+including binary changes, and inspect staged, unstaged and untracked work separately.
+Missing commits or ambiguous ancestry return 2. The helper never runs a merge.
+
 ## The validator
 
 `scripts/validate_skill.py` (vendored from

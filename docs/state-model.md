@@ -93,10 +93,18 @@ The hygiene skills never assume `main`. Resolve the default branch once and use 
 everywhere:
 
 ```bash
-DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
-DEFAULT=${DEFAULT:-$(git remote show origin 2>/dev/null | sed -n 's/.*HEAD branch: //p')}
-DEFAULT=${DEFAULT:-main}   # no remote at all — fall back and note it in the report
+DEFAULT=$(git symbolic-ref -q refs/remotes/origin/HEAD) || DEFAULT=
+if [ -n "$DEFAULT" ]; then
+  BASE=$(git rev-parse --verify "$DEFAULT^{commit}") || BASE=
+else
+  BASE=
+fi
 ```
+
+Use the full cached ref and commit. If absent or stale, report the gap. Use a verified
+project default supplied by the user or documented in the project when available.
+Without a verified base, skip base-dependent decisions. Never guess `main`, query the
+network automatically or treat a failed Git command as evidence of a clean workspace.
 
 ## Behavior outside a git repository
 

@@ -33,29 +33,25 @@ Every action that changes files or git state is proposed and gated on your appro
 
 ## Install
 
-Each skill directory is a complete, standalone installation. Copy the ones you want into a
-project's `.claude/skills/`:
+Run the Python 3 installer from this checkout. It includes a copy of
+`docs/state-model.md` inside each selected skill so the guide travels with the
+command. Resolve that reference relative to the installed skill directory.
+Use the first example for one skill or the second for the whole set.
 
 ```bash
-# one skill
-cp -r skills/start your-project/.claude/skills/start
-
-# all of them
-mkdir -p your-project/.claude/skills
-cp -r skills/* your-project/.claude/skills/
+python3 install.py --dest your-project/.claude/skills start
+python3 install.py --dest your-project/.claude/skills --state-dir your-project/state
 ```
 
-Use `~/.claude/skills/` instead of a project path to make them available everywhere. The
-directory name becomes the command (`/start`, `/reconcile`, …); changes hot-reload within a
-session.
+Pass `--dry-run` to preview. For a user-wide install use `--dest ~/.claude/skills`.
+The installer skips identical files and stops before copying if it finds an edited
+skill or guide. Review those differences before upgrading. With `--state-dir` it
+creates missing state files and preserves existing notes. Set that path explicitly
+to match your project's configuration. By default it leaves state alone.
 
-Then bootstrap the state files from the templates:
-
-```bash
-mkdir -p state
-cp templates/current.md templates/decisions.md \
-   templates/weekly-priorities.md templates/blockers.md state/
-```
+For a manual installation, copy each required `skills/<name>/` into the target
+skills directory and copy `docs/state-model.md` into `<name>/docs/` there. Use
+the templates in `templates/` for missing state files.
 
 `current-log.md`, `heartbeat-log.md`, and the dated `sessions/*.md` logs are created
 automatically on first write.

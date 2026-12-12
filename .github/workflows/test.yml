@@ -16,3 +16,7 @@ jobs:
           persist-credentials: false
       - name: Validate all skills
         run: python3 scripts/validate_skill.py skills/*
+      - name: Test standalone installs and workspace checks
+        run: python3 -m unittest discover -s tests -v
+      - name: Check pinned workflow actions
+        run: python3 scripts/check_workflow_pins.py

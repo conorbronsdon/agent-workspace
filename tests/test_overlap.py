@@ -1,5 +1,6 @@
 """Run the same command a skill user runs in a disposable repository."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -27,7 +28,10 @@ class PairTest(unittest.TestCase):
         self.git('config', 'user.email', 'test@example.org')
         self.git('config', 'user.name', 'Example')
         self.git('config', 'commit.gpgsign', 'false')
-        self.file = self.root / 'a\nfile with\ttabs'
+        # Windows forbids control characters in file names; keep the unusual
+        # name wherever the platform allows it (CI runs on Linux).
+        name = 'a file with spaces' if os.name == 'nt' else 'a\nfile with\ttabs'
+        self.file = self.root / name
         self.file.write_text('one\ntwo\nthree\n')
         self.base = self.commit()
 

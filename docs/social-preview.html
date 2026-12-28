@@ -1,24 +1,40 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1280px;height:640px}
-body{background:#0d0e14;font-family:'DejaVu Sans Mono','JetBrains Mono',Consolas,monospace;overflow:hidden}
-.wrap{display:flex;height:100%;align-items:center}
-.left{width:600px;padding:0 0 0 80px}
-.bar{width:72px;height:7px;background:#a970ff;margin-bottom:34px;border-radius:2px}
-h1{font-size:48px;font-weight:700;color:#f4f5f8;letter-spacing:-1px;line-height:1.05}
-.tag{margin-top:22px;font-size:23px;color:#9aa0b0;line-height:1.5}
-.foot{position:absolute;left:80px;bottom:60px;font-size:19px;color:#7d7f93}
-.right{flex:1;display:flex;justify-content:center;align-items:center}
-.term{width:500px;background:#191b26;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.tb{height:38px;background:#22252f;display:flex;align-items:center;padding:0 14px;gap:8px}
-.d{width:11px;height:11px;border-radius:50%}
-.tt{flex:1;text-align:center;font-size:14px;color:#9aa0b0;margin-right:39px}
-.body{padding:20px 22px;font-size:16px;line-height:1.85}
-.g{color:#4ade80}.p{color:#a970ff}.w{color:#e6e8ef}.m{color:#7d7f93}.r{color:#ff5a3c}.y{color:#fbbf24}
-</style></head><body><div class="wrap">
-<div class="left"><div class="bar"></div><h1>agent-<br>workspace</h1><div class="tag">Lifecycle skills that keep a<br>coding agent's state fresh.</div></div>
-<div class="right"><div class="term">
-<div class="tb"><div class="d" style="background:#ff5f57"></div><div class="d" style="background:#febc2e"></div><div class="d" style="background:#28c840"></div><div class="tt">/start</div></div>
-<div class="body"><div><span class="p">/start</span></div><div><span class="w">state</span> <span class="m">fresh (2h ago)</span></div><div><span class="w">changed</span> <span class="m">14 files since last</span></div><div><span class="w">parallel</span> <span class="r">2 sessions active</span></div><div><span class="m">decisions logged: 4</span></div></div></div></div>
-<div class="foot">Conor Bronsdon &middot; Chain of Thought</div>
-</div></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>agent-workspace social preview</title>
+<!-- File names and contents are from the State files table in docs/state-model.md. -->
+<!-- Render with card.py from https://github.com/conorbronsdon/agent-skills/tree/main/social-preview -->
+<style>
+:root{--bg:#101216;--ink:#f5f4ef;--muted:#a9adb8;--panel:#1a1d24;--accent:#ffd84d;--bad:#ff7a66;--good:#6fdc9a;
+  --sans:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);display:grid;grid-template-columns:550px 1fr;gap:50px;padding:64px}
+.copy{display:flex;flex-direction:column}
+h1{font:700 60px/1.05 var(--mono);letter-spacing:-2px}
+.headline{font-size:39px;line-height:1.22;font-weight:600;margin-top:30px}
+.support{font-size:25px;line-height:1.4;color:var(--muted);margin-top:22px}
+.foot{margin-top:auto;font-size:21px;color:var(--muted)}
+.panel{align-self:center;background:var(--panel);border-top:6px solid var(--accent);border-radius:4px;padding:34px 32px;font:23px/1.6 var(--mono);white-space:pre-wrap}
+.m{color:var(--muted)}.a{color:var(--accent)}.b{color:var(--bad)}.g{color:var(--good)}
+/* card */
+:root{--bg:#f6f5f1;--ink:#1c1b22;--muted:#5d5b68;--panel:#ffffff;--accent:#6d4fd8;--bad:#b3341f;--good:#1c7a45}
+
+.files{align-self:center;background:var(--panel);border:2px solid #d9d6e3;border-top:6px solid var(--accent);padding:22px 32px 8px}
+.cap{font:700 27px/1.3 var(--mono);color:var(--accent);padding-bottom:12px}
+dt{font:700 25px/1.3 var(--mono);border-top:2px solid #e8e6ee;padding-top:11px}
+dd{font-size:24px;line-height:1.35;color:var(--muted);padding:2px 0 12px}
+mark{background:#e6defc;color:var(--ink);padding:1px 6px}
+</style></head><body>
+<div class="copy">
+  <h1>agent-workspace</h1>
+  <p class="headline">Your next agent session starts where the last one left off</p>
+  <p class="support">Skills that brief you at the start and save state at the end.</p>
+  <p class="foot">Conor Bronsdon &middot; Chain of Thought</p>
+</div>
+<div class="files"><div class="cap">state/</div>
+<dl>
+<dt>current.md</dt><dd>Active priorities, open threads</dd>
+<dt>decisions.md</dt><dd>Decision log: date, decision, rationale, <mark>rejected alternatives</mark></dd>
+<dt>weekly-priorities.md</dt><dd>What matters this week</dd>
+<dt>blockers.md</dt><dd>Things waiting on external dependencies</dd>
+</dl></div>
+</body></html>

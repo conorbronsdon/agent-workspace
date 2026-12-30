@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- `install.py` upgrades skills you haven't edited. Before, any older version was treated as
+  a local edit and the install stopped. Edited files still stop it before anything is written.
+- `/end` and `/update` check off finished items in the task file, so the next `/start` no
+  longer reports them as overdue.
+- `/update` moves the old `Last Updated` line to `current-log.md` instead of overwriting it.
+- `/end` clears leftover template placeholders from `current.md`.
+- `/recover` recognizes squash-merged branches, lists stashes, saves commits that only a
+  worktree entry holds before pruning, and keeps a worktree that still has ignored files.
+- `/reconcile` lists committed and uncommitted changes for every worktree and uses a Git
+  trial merge to decide whether two sessions conflict.
+- `overlap.py` reports edits to neighbouring lines as `overlapping`, because Git conflicts on
+  them. It used to call them `disjoint`.
+- README: when to use this repo, agent-context-os or agent-skills.
+
 ## 0.1.0 — 2026-07-13
 
 Initial release. Consolidates the workspace-lifecycle skills that graduated from

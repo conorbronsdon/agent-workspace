@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import random
 import subprocess
 import sys
 import tempfile
@@ -57,6 +58,15 @@ class PairTest(unittest.TestCase):
         item = report['shared'][0]
         self.assertEqual(item['path'], self.file.name)
         self.assertEqual(item['classification'], expected)
+        if expected in ('disjoint', 'overlapping'):
+            self.assertEqual(self.merges(a, b), expected == 'disjoint')
+
+    def merges(self, left, right):
+        """Ask Git itself, without touching refs or files."""
+        result = subprocess.run(['git', 'merge-tree', '--write-tree', left, right],
+                                cwd=self.root, capture_output=True)
+        self.assertIn(result.returncode, (0, 1), result.stderr)
+        return result.returncode == 0
 
     def test_identical(self):
         self.check_pair(b'same\n', b'same\n', 'identical')
@@ -66,6 +76,43 @@ class PairTest(unittest.TestCase):
 
     def test_overlap(self):
         self.check_pair(b'one\nchanged\nthree\n', b'one\nthree\n', 'overlapping')
+
+    def test_adjacent_edits(self):
+        self.check_pair(b'1\ntwo\nthree\n', b'one\n2\nthree\n', 'overlapping')
+
+    def test_insert_beside_edit(self):
+        self.check_pair(b'one\nnew\ntwo\nthree\n', b'one\n2\nthree\n', 'overlapping')
+
+    def test_disjoint_always_merges(self):
+        rng = random.Random(61)
+        lines = ['a\n', 'b\n', '\n', 'c\n', 'd\n', 'e\n']
+
+        def edited(text):
+            text = list(text)
+            at = rng.randrange(len(text))
+            text[at:at + rng.randrange(2)] = rng.choice([[], ['new\n'], ['a\n'], ['\n']])
+            return text
+
+        seen = 0
+        for _ in range(60):
+            text = [rng.choice(lines) for _ in range(6)]
+            tips = [edited(text), edited(text)]
+            if text in tips or tips[0] == tips[1]:
+                continue
+            base, left, right = (self.snapshot(t) for t in (text, *tips))
+            base = self.git('commit-tree', base, '-m', 'base')
+            left, right = (self.git('commit-tree', tree, '-p', base, '-m', 'tip')
+                           for tree in (left, right))
+            item = self.compare(left, right)['shared'][0]
+            if item['classification'] == 'disjoint':
+                seen += 1
+                self.assertTrue(self.merges(left, right), (text, tips))
+        self.assertGreater(seen, 5)
+
+    def snapshot(self, text):
+        self.file.write_bytes(''.join(text).encode())
+        self.git('add', '-A')
+        return self.git('write-tree')
 
     def test_insert_at_same_gap(self):
         self.check_pair(b'A\none\ntwo\nthree\n', b'B\none\ntwo\nthree\n', 'overlapping')

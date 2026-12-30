@@ -15,6 +15,16 @@ fix that with a small set of state files and the commands that keep them fresh â
 session starts where the last one left off, decisions are recorded with the paths not
 taken, and parallel sessions don't quietly corrupt each other.
 
+## Is this the right repo?
+
+- **Use this one** to add session commands to a project you already have. It's six skills
+  and a few Markdown files in that project.
+- **[agent-context-os](https://github.com/conorbronsdon/agent-context-os)** is a separate
+  Git repository for your own context and workflows, shared across several coding agents.
+- **[agent-skills](https://github.com/conorbronsdon/agent-skills)** is a wider collection
+  (code review, fact checking and more). These skills started there and it still carries
+  copies, so install the session commands from one place, not both.
+
 ## The skills
 
 | Skill | What it does | Invocation |
@@ -44,8 +54,11 @@ python3 install.py --dest your-project/.claude/skills --state-dir your-project/s
 ```
 
 Pass `--dry-run` to preview. For a user-wide install use `--dest ~/.claude/skills`.
-The installer skips identical files and stops before copying if it finds an edited
-skill or guide. Review those differences before upgrading. With `--state-dir` it
+The installer only touches the skills and state directories, so your `AGENTS.md` and
+`CLAUDE.md` stay as they are. To upgrade, pull this checkout and run the same command
+again. Skills you haven't edited are updated. If it finds one you have edited, it stops
+before writing anything and lists the files. It recognizes older versions from this
+checkout's git history, so upgrade from a full clone, not a zip or shallow clone. With `--state-dir` it
 creates missing state files and preserves existing notes. Set that path explicitly
 to match your project's configuration. By default it leaves state alone.
 
@@ -117,14 +130,6 @@ python3 ../context-drift/ssot_check.py vendor --diff
 Review any differences in the builder first. Copy its script unchanged, update
 the source commit comment and digest using `vendor --print-sha`, then rerun
 `vendor`, strict validation and `python3 -m unittest discover -s tests`.
-
-## Relationship to claude-code-skills
-
-These skills graduated from the
-[claude-code-skills](https://github.com/conorbronsdon/claude-code-skills) collection:
-`session-management` (which bundled `/start`, `/update`, `/end`, `/today`) was split into
-per-command skills, and `reconcile` + `recover` moved here too. This repo is now their home;
-the collection's copies track it.
 
 
 ## Disclaimer

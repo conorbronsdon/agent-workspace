@@ -40,12 +40,13 @@ created on first write by the skill that owns them — you do not need to pre-ma
 | File | Holds | Written by |
 |------|-------|-----------|
 | `current.md` | Active priorities, open threads, recent context | `start` reads; `update`/`end` write |
-| `current-log.md` *(auto-created)* | History of past `Last Updated` lines, newest first | `end` |
+| `current-log.md` *(auto-created)* | History of past `Last Updated` lines, newest first | `update`/`end` |
 | `decisions.md` | Decision log: date, decision, rationale, rejected alternatives | `end` appends |
 | `weekly-priorities.md` | What matters this week | `end` checks off items |
 | `blockers.md` | Things waiting on external dependencies | `end` updates |
 | `heartbeat-log.md` *(auto-created)* | Record of `today` check-ins | `today` |
 | `<sessions_dir>/{YYYY-MM-DD}.md` *(auto-created)* | Daily session logs | `update`/`end` append |
+| `<task_file>` | Your task list | `update`/`end` check off finished items |
 
 Starter versions of `current.md`, `decisions.md`, `weekly-priorities.md`, and
 `blockers.md` live in `templates/` — copy them into `<state_dir>` to bootstrap.

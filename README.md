@@ -66,8 +66,11 @@ For a manual installation, copy each required `skills/<name>/` into the target
 skills directory and copy `docs/state-model.md` into `<name>/docs/` there. Use
 the templates in `templates/` for missing state files.
 
-`current-log.md`, `heartbeat-log.md`, and the dated `sessions/*.md` logs are created
-automatically on first write.
+`current-log.md`, `heartbeat-log.md`, and the `sessions/*.md` logs are created
+automatically on first write. Each session gets its own log file, so parallel sessions
+don't conflict there when you merge. If your project has older one-file-per-day logs, keep
+them: the skills still read them. Upgrade all the skills together, because an older
+`/start` doesn't look for the new file names.
 
 ## Configuration
 
@@ -77,7 +80,7 @@ everything falls back to sensible defaults, so no config is required.
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `state_dir` | `state/` | Directory holding the state files |
-| `sessions_dir` | `sessions/` | Directory holding dated session logs |
+| `sessions_dir` | `sessions/` | Directory holding session logs, one file per session |
 | `task_files` | `TODO.md` | File (or list) scanned for deadlines and overdue items |
 | `staleness.current_days` | `3` | Flag `current.md` when older than this |
 | `staleness.weekly_days` | `5` | Flag `weekly-priorities.md` when older than this |

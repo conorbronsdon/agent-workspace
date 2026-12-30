@@ -35,7 +35,14 @@ decision-log schema used in steps 3–4.
 
    Present the summary for quick confirmation before writing.
 
-2. **Write session log.** Append to `<sessions_dir>/{TODAY}.md`:
+2. **Write session log.** Each session has its own file, so parallel sessions never edit the
+   same one. If you already created a log today in this conversation, append to it.
+   Otherwise run this to name a new file in `<sessions_dir>`:
+   ```bash
+   echo "$(date +%Y-%m-%d-%H%M%S)-$(od -An -N3 -tx1 /dev/urandom | tr -d ' \n').md"
+   ```
+   Never append to a log this session didn't create, including an older `{TODAY}.md`.
+   Add:
    ```markdown
    ## Session: {TIME}
 

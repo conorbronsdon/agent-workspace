@@ -29,7 +29,8 @@ Read the optional `workspace.yaml` at the project root. Below, `<state_dir>`,
    ```bash
    git log --oneline --since="3 days ago"
    ```
-   Then check `<sessions_dir>` for recent logs. This captures work even from sessions that
+   Then read every log in `<sessions_dir>` dated in that window. A day can have several,
+   one per session. This captures work even from sessions that
    closed without `/end`. Outside a git repository, rely on the session logs alone.
 
 3. **Check state freshness.** Same thresholds as `start` step 4 (`staleness.*` from config).

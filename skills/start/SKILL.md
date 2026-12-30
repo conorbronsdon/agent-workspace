@@ -24,7 +24,7 @@ Read the optional `workspace.yaml` at the project root. Below, `<state_dir>`,
 1. **Get today's date.** Run `date +%Y-%m-%d`. Note the day of week.
 
 2. **Check what changed since last session.** If this is a git repository, find the most
-   recent session log in `<sessions_dir>` and run:
+   recent session log in `<sessions_dir>` (file names start with the date) and run:
    ```bash
    git log --oneline --since="<last session date>"
    ```
@@ -37,7 +37,9 @@ Read the optional `workspace.yaml` at the project root. Below, `<state_dir>`,
    - `<state_dir>/decisions.md` — scan the last 5 entries for awareness
    - `<state_dir>/weekly-priorities.md` — what matters this week
    - `<state_dir>/blockers.md` — things waiting on dependencies
-   - `<sessions_dir>/{TODAY}.md` — if it exists, you are resuming today
+   - Session logs — each file in `<sessions_dir>` is one session, or a whole day in older
+     projects (`YYYY-MM-DD.md`). Read every file dated today; if there are any, you are
+     resuming today. Otherwise read every file from the most recent date.
 
 4. **Health checks.** Flag anything that needs attention; skip silently if all clean:
    - `current.md` older than `staleness.current_days` — flag it

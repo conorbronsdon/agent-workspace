@@ -113,6 +113,8 @@ and any task file (`<task_file>`), check:
 - **Timestamp drift:** `Last Updated` dates that don't match the most recent actual edit
   (see the chain protocol in `docs/state-model.md` — a stacked or spliced `Last Updated`
   line is itself a drift signal)
+- **Session logs:** each session has its own file, so several from one day are normal. Older
+  `YYYY-MM-DD.md` files hold a whole day. Never merge or rename them
 - **Orphaned references:** sections referencing things removed in another session
 
 ### 4. Check for SSOT violations

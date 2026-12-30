@@ -7,7 +7,7 @@
 # Full reference: docs/state-model.md
 
 state_dir: state/            # directory holding current.md, decisions.md, etc.
-sessions_dir: sessions/      # directory holding dated session logs (YYYY-MM-DD.md)
+sessions_dir: sessions/      # directory holding session logs, one file per session
 task_files: TODO.md          # file (or YAML list of files) scanned for deadlines/overdue
 
 staleness:

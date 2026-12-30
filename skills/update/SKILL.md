@@ -1,6 +1,6 @@
 ---
 name: update
-description: Mid-session checkpoint — append progress to today's session log and update state files if a priority shifted, without ending the session.
+description: Mid-session checkpoint — append progress to this session's log and update state files if a priority shifted, without ending the session.
 disable-model-invocation: true
 ---
 
@@ -23,7 +23,14 @@ Read the optional `workspace.yaml` at the project root. Below, `<state_dir>`,
 1. **Scan recent conversation.** Identify in ~30 seconds: what was worked on, any decisions
    made, any state changes needed.
 
-2. **Append to session log.** Add to `<sessions_dir>/{TODAY}.md` (create it if absent):
+2. **Append to session log.** Each session has its own file, so parallel sessions never edit the
+   same one. If you already created a log today in this conversation, append to it.
+   Otherwise run this to name a new file in `<sessions_dir>`:
+   ```bash
+   echo "$(date +%Y-%m-%d-%H%M%S)-$(od -An -N3 -tx1 /dev/urandom | tr -d ' \n').md"
+   ```
+   Never append to a log this session didn't create, including an older `{TODAY}.md`.
+   Add:
    ```markdown
    ## Update: {TIME}
    - {what was worked on, 1–3 bullets max}

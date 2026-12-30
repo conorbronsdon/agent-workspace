@@ -45,11 +45,21 @@ created on first write by the skill that owns them — you do not need to pre-ma
 | `weekly-priorities.md` | What matters this week | `end` checks off items |
 | `blockers.md` | Things waiting on external dependencies | `end` updates |
 | `heartbeat-log.md` *(auto-created)* | Record of `today` check-ins | `today` |
-| `<sessions_dir>/{YYYY-MM-DD}.md` *(auto-created)* | Daily session logs | `update`/`end` append |
+| `<sessions_dir>/{YYYY-MM-DD}-{HHMMSS}-{random}.md` *(auto-created)* | One log per session | `update`/`end` append |
 | `<task_file>` | Your task list | `update`/`end` check off finished items |
 
 Starter versions of `current.md`, `decisions.md`, `weekly-priorities.md`, and
 `blockers.md` live in `templates/` — copy them into `<state_dir>` to bootstrap.
+
+## Session logs
+
+Each session writes its own file, such as `2026-12-30-084417-9f3a1c.md`. The random part
+keeps names apart when two sessions start in the same second, so logs from parallel
+sessions merge without a conflict. `update` creates the file or `end` does, whichever runs
+first, and the session keeps adding to it that day.
+
+Projects started before this layout have one `YYYY-MM-DD.md` per day. Those stay as they
+are: `start`, `today` and `reconcile` read both kinds, and nothing writes to the old ones.
 
 ## The `Last Updated` chain protocol
 

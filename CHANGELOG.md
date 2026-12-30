@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Session logs are now one file per session, so parallel sessions no longer conflict in them
+  when merged. Existing daily logs are still read and never changed. Upgrade all the skills
+  together.
 - `install.py` upgrades skills you haven't edited. Before, any older version was treated as
   a local edit and the install stopped. Edited files still stop it before anything is written.
 - `/end` and `/update` check off finished items in the task file, so the next `/start` no

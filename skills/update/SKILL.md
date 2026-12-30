@@ -14,9 +14,9 @@ you, and the flag keeps this skill out of ambient context.
 
 ## Configuration
 
-Read the optional `workspace.yaml` at the project root. Below, `<state_dir>` and
-`<sessions_dir>` are its resolved values; defaults are `state/` and `sessions/`. Full
-reference: `docs/state-model.md`.
+Read the optional `workspace.yaml` at the project root. Below, `<state_dir>`,
+`<sessions_dir>` and `<task_file>` are its resolved values; defaults are `state/`,
+`sessions/` and `TODO.md`. Full reference: `docs/state-model.md`.
 
 ## Instructions
 
@@ -31,7 +31,11 @@ reference: `docs/state-model.md`.
 
 3. **Update state only if something changed.** Touch `<state_dir>/current.md` only if a
    priority shifted, a thread opened or closed, or a task completed. Skip otherwise — an
-   `/update` with no real change writes only the log line.
+   `/update` with no real change writes only the log line. When you do change it:
+   - Move the old `**Last Updated:**` line to the top of `<state_dir>/current-log.md`, under
+     its `# current.md update log` header (create the file if absent), then write today's
+     line in `current.md`. Never just overwrite it.
+   - Check off any item in `<task_file>` that is fully done.
 
 4. **Confirm.** One line: "Checkpointed: {brief description}".
 

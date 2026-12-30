@@ -14,9 +14,9 @@ you, and the flag keeps this skill out of ambient context.
 
 ## Configuration
 
-Read the optional `workspace.yaml` at the project root. Below, `<state_dir>` and
-`<sessions_dir>` are its resolved values; defaults are `state/` and `sessions/`. Full
-reference: `docs/state-model.md`, including the `Last Updated` chain protocol and the
+Read the optional `workspace.yaml` at the project root. Below, `<state_dir>`,
+`<sessions_dir>` and `<task_file>` are its resolved values; defaults are `state/`,
+`sessions/` and `TODO.md`. Full reference: `docs/state-model.md`, including the `Last Updated` chain protocol and the
 decision-log schema used in steps 3–4.
 
 ## Instructions
@@ -29,6 +29,7 @@ decision-log schema used in steps 3–4.
      changed mid-session, capture the pivot. This is the failed-hypothesis record that
      keeps a future session from repeating the same wrong starting point.
    - **State changes** — priorities that shifted, threads that opened or closed
+   - **Finished tasks** — unchecked items in `<task_file>` that this session completed
    - **Open threads** — unfinished items or things waiting on someone
    - **Next actions** — what needs to happen next session
 
@@ -53,7 +54,7 @@ decision-log schema used in steps 3–4.
 
 3. **Update state files:**
    - **Always update `current.md`:** add new threads, remove completed items, refresh
-     timestamps on touched items.
+     timestamps on touched items. Replace or delete leftover `<...>` template placeholders.
    - **Roll the `Last Updated` line through `current-log.md` (chain protocol).** Keep
      exactly one `**Last Updated:**` line at the top of `current.md`, the newest. Never
      stack extra lines and never build a single-line "previous-entry" chain — that breaks
@@ -66,6 +67,8 @@ decision-log schema used in steps 3–4.
      3. Replace the `**Last Updated:**` line in `current.md` with today's entry.
 
      One entry per line keeps history append-only and merges line-based.
+   - **Check off the finished tasks from step 1 in `<task_file>`.** Otherwise the next
+     `/start` reports them as overdue. Leave partly done items unchecked.
    - **Update `blockers.md` if needed:** add new dependencies, move resolved blockers to
      "Recently Unblocked."
    - **Update `weekly-priorities.md` if needed:** check off completed items. Only touch it

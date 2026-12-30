@@ -12,6 +12,8 @@
   worktree entry holds before pruning, and keeps a worktree that still has ignored files.
 - `/reconcile` lists committed and uncommitted changes for every worktree and uses a Git
   trial merge to decide whether two sessions conflict.
+- `overlap.py` reports edits to neighbouring lines as `overlapping`, because Git conflicts on
+  them. It used to call them `disjoint`.
 - README: when to use this repo, agent-context-os or agent-skills.
 
 ## 0.1.0 — 2026-07-13

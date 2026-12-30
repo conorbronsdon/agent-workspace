@@ -8,6 +8,10 @@
   longer reports them as overdue.
 - `/update` moves the old `Last Updated` line to `current-log.md` instead of overwriting it.
 - `/end` clears leftover template placeholders from `current.md`.
+- `/recover` recognizes squash-merged branches, lists stashes, saves commits that only a
+  worktree entry holds before pruning, and keeps a worktree that still has ignored files.
+- `/reconcile` lists committed and uncommitted changes for every worktree and uses a Git
+  trial merge to decide whether two sessions conflict.
 - README: when to use this repo, agent-context-os or agent-skills.
 
 ## 0.1.0 — 2026-07-13
